@@ -3,6 +3,7 @@ namespace Holray\Plugin;
 
 use Holray\Plugin\Actions\Ajax\UnitCalendar;
 use Holray\Plugin\Actions\SaveApiSettings;
+use Holray\Plugin\Actions\SavePortalSettings;
 use Holray\Plugin\Actions\SavePricingSettings;
 use Holray\Plugin\Actions\SaveSearchResultsSettings;
 use Holray\Plugin\Actions\Sync;
@@ -12,6 +13,7 @@ use Holray\Plugin\Pages\Settings;
 use Holray\Plugin\PostTypes\Unit;
 use Holray\Plugin\Services\UpdateService;
 use Holray\Plugin\Shortcodes\HolrayCalendar;
+use Holray\Plugin\Shortcodes\HolrayGiftCard;
 use Holray\Plugin\Shortcodes\HolraySearch;
 use Holray\Plugin\Util\Api;
 use Holray\Plugin\Util\Templates;
@@ -20,21 +22,21 @@ class Plugin {
 
     /**
      * An array of all available actions for this plugin
-     * 
+     *
      * @var array<string, \Holray\Plugin\Actions\Action>
      */
     private $actions = [];
 
     /**
      * The active API Instance for Holray
-     * 
+     *
      * @var \Holray\Plugin\Util\Api
      */
     private $api;
 
     /**
      * The active Updater handler instance for Holray
-     * 
+     *
      * @var \Holray\Plugin\Services\UpdateService
      */
     private $updater;
@@ -46,7 +48,7 @@ class Plugin {
     {
         add_action("init", [ $this, "init" ]);
     }
-    
+
     /**
      * Initialise the plugin
      */
@@ -76,7 +78,7 @@ class Plugin {
 
         // Add the filters for loading custom templates
         Templates::init_loader();
-        
+
         // Got to add support for custom post type featured images
         add_theme_support('post-thumbnails');
 
@@ -118,6 +120,7 @@ class Plugin {
     private function init_actions()
     {
         $this->actions["save_unit_fields"] = new UpdateUnit;
+        $this->actions["save_portal_settings"] = new SavePortalSettings;
         $this->actions["save_api_settings"] = new SaveApiSettings;
         $this->actions["save_pricing_settings"] = new SavePricingSettings;
         $this->actions["save_search_results_settings"] = new SaveSearchResultsSettings;
@@ -142,6 +145,7 @@ class Plugin {
     {
         new HolraySearch;
         new HolrayCalendar;
+        new HolrayGiftCard;
     }
 
     /**
@@ -159,17 +163,17 @@ class Plugin {
 
     /**
      * Get the actions list
-     * 
+     *
      * @return array<string, \Holray\Plugin\Actions\Action>
      */
     public function getActions()
     {
         return $this->actions;
     }
-    
+
     /**
      * Init the allow admin query arguments (handles fail and success messages)
-     * 
+     *
      * @return array
      */
     public function init_custom_query_vars($vars)
@@ -180,7 +184,7 @@ class Plugin {
 
     /**
      * Get the plugin instance
-     * 
+     *
      * @return \Holray\Plugin\Plugin
      */
     public static function getInstance()
@@ -191,7 +195,7 @@ class Plugin {
 
     /**
      * Get a plugin option
-     * 
+     *
      * @return mixed
      */
     public static function getOption(string $name, $default_value = '')
@@ -201,7 +205,7 @@ class Plugin {
 
     /**
      * Set a plugin option
-     * 
+     *
      * @return mixed
      */
     public static function setOption(string $name, $value)
@@ -211,7 +215,7 @@ class Plugin {
 
     /**
      * Get the API instance for the plugin
-     * 
+     *
      * @return \Holray\Plugin\Util\Api
      */
     public function getApi()
@@ -242,6 +246,10 @@ class Plugin {
     {
         wp_enqueue_script( 'holray_js', HOLRAY_UNITS_URL . '/src/js/holray.js', false, HOLRAY_UNITS_VERSION, true );
         wp_register_script( 'holray_calendars_js', HOLRAY_UNITS_URL . '/src/js/holray-calendars.js', false, HOLRAY_UNITS_VERSION, true );
+        wp_register_script( 'holray_giftcards_js', HOLRAY_UNITS_URL . '/src/js/holray-gift-cards.js', false, HOLRAY_UNITS_VERSION, true );
+        $cal_settings = array('base_url' => admin_url("admin-ajax.php"), 'book_url' => \Holray\Plugin\Util\Url::getCustBookUrl());
+        wp_localize_script( 'holray_calendars_js', 'holray_calendar_settings', $cal_settings );
+
     }
-    
+
 }

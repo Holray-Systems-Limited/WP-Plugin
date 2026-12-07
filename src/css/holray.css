@@ -478,11 +478,11 @@
 
 
 /* Search Form Sidebar */
-.holray-searchform.holray-placement-sidebar .holray-fromgroup {
+.holray-searchform.holray-placement-sidebar .holray-formgroup {
     margin-bottom: 15px;
 }
 
-.holray-searchform.holray-placement-sidebar .holray-fromgroup:last-of-type {
+.holray-searchform.holray-placement-sidebar .holray-formgroup:last-of-type {
     margin-bottom: 0px;
 }
 
@@ -707,4 +707,23 @@
     to {
         transform: rotate(360deg)
     }
+}
+
+
+/**
+*
+* GIFT CARD CSS
+*
+*/
+
+.holray-giftcard-voucher-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.holray-giftcard-voucher-form .holray-giftcard-voucher-group {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
 }
