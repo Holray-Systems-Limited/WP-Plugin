@@ -1,7 +1,7 @@
 <div class="wrap">
     <h1 class="wp-heading-inline"><?php echo __("Settings & Sync", "holray-units"); ?></h1>
     <div class="metabox-holder">
-        
+
         <?php if($holray_url === '' || $api_key === '') : ?>
             <div class="postbox">
                 <div class="postbox-header">
@@ -65,6 +65,30 @@
                         <tr>
                             <th scope="row"><?php echo __('Cache API', 'holray-units'); ?></th>
                             <td><label><input type="checkbox" name="holray_units_api_caching" value="1" <?php checked($api_caching, 1); ?> /> <?php echo __('Cache API requests to Holray (Recommended)', 'holray-units'); ?></label></td>
+                        </tr>
+                    </table>
+                    <p>
+                        <button type="submit" class="button button-primary"><?php echo __('Save Settings', 'holray-units'); ?></button>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <div class="postbox">
+            <div class="postbox-header">
+                <h2 class="hndle"><?php echo __("Portal Settings", "holray-units"); ?></h2>
+            </div>
+            <div class="inside">
+                <form action="admin-post.php" method="POST">
+                    <?php echo \Holray\Plugin\Plugin::getInstance()->getActions()["save_portal_settings"]->get_form(); ?>
+                    <table class="form-table" role="presentation">
+                        <tr>
+                            <th>
+                                <label for="holray_portal_url"><?php echo __('Holray Portal URL', 'holray-units'); ?></label>
+                            </th>
+                            <td>
+                                <input type="url" class="regular-text code" id="holray_portal_url" name="holray_units_holray_portal_url" value="<?php echo $holray_portal_url; ?>" placeholder="https://YOUR.holray.co.uk/" />
+                            </td>
                         </tr>
                     </table>
                     <p>
