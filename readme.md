@@ -136,6 +136,21 @@ Displays a fully customisable Holray calendar for a specific unit.
 **Example:**  
 `[holray_calendar unit="Unit Class"]`
 
+### 3. `[holray_gift_card]`
+
+Displays a customisable form for gift vouchers, you **MUST** have the portal module set up for this.
+    
+**Arguments:**
+
+| Argument       | Default            | Description                                                               |
+| -------------- | ------------------ | ------------------------------------------------------------------------- |
+| `options`      | 100,200,500,1000   | A comma seperated list of all available selectable gift voucher amounts   |
+
+
+**Example:**  
+`[holray_gift_card /]`
+`[holray_gift_card options="250,500,750,1000" /]`
+
 * * *
 
 Templates
@@ -165,4 +180,3 @@ Contact & Support
 
 If you encounter issues, bugs, or need assistance:  
 **Email:** support@holray.co.uk
-
