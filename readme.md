@@ -32,6 +32,7 @@ Updates
 Updates can be handled automatically through your WordPress dashboard. Please see below for a list of upgrade guides if you are updating. If you are making a jump eg. from 1.0.0 to 1.5.0, you will need to follow the upgrade guides in order from 1.0.0 to 1.5.0. 
 
 - [Version 1.2.0](https://holray-systems-limited.github.io/WP-Plugin/upgrades/1.2.0)
+- [Version 1.3.0](https://holray-systems-limited.github.io/WP-Plugin/upgrades/1.3.0)
 
 * * *
 
